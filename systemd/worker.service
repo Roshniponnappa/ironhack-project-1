@@ -1,0 +1,16 @@
+[Unit]
+Description=Voting App .NET Worker
+After=network.target
+
+[Service]
+Type=simple
+User=worker
+Group=worker
+WorkingDirectory=/opt/votingapp/worker
+EnvironmentFile=/etc/votingapp/worker.env
+ExecStart=/usr/bin/dotnet /opt/votingapp/worker/bin/Release/net10.0/Worker.dll
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
